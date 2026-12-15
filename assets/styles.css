@@ -171,6 +171,13 @@ section[id] { scroll-margin-top: calc(40px - var(--pad)); }
 .btn-light { border-color: var(--on-green); color: var(--on-green); }
 .btn-light:hover { background: var(--on-green); color: var(--green-band); }
 
+/* Apple's "Download on the App Store" badge (Apple Marketing Tools), used unchanged: at least
+   40px tall and a quarter of its height clear around it, so no border or shadow is added. */
+.store-badge { display: inline-flex; flex: none; border-radius: 10px; line-height: 0; transition: transform .2s ease; }
+.store-badge img { display: block; width: auto; height: 54px; }
+.store-badge:hover { transform: translateY(-2px); }
+@media (prefers-reduced-motion: reduce) { .store-badge { transition: none; } .store-badge:hover { transform: none; } }
+
 /* Dimension labels, drawn like the side lengths on the app's plan. */
 .sticker {
   display: inline-flex; align-items: center; padding: 6px 10px; border-radius: 8px;
