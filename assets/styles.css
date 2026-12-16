@@ -73,7 +73,9 @@
 
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 88px; }
+/* The canvas behind the page is the green: what browsers show when you pull past the top or the
+   bottom (Safari, Chrome, in-app browsers), so it never flashes another color. Body keeps the paper. */
+html { background: var(--green-band); scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: 88px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 body {
