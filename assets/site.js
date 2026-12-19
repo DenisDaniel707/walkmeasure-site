@@ -545,6 +545,112 @@
     drift();
   }
 
+  // Launch offer: one note about Pro Lifetime at its launch price, a moment after the page
+  // opens. Shown once per browser: closing it leaves a note in localStorage, on the device
+  // only (the privacy page says so). Never on the legal pages, never once the price has ended,
+  // A centred dialog on wide screens; on
+  // phones a sheet at the bottom that leaves the page usable.
+  (function launchOffer() {
+    var ENDS = Date.UTC(2027, 5, 30, 21); // end of 30 June 2027, Romanian time (UTC+3)
+    var KEY = "wm-offer-lifetime-2027";
+    if (Date.now() >= ENDS || !window.HTMLDialogElement) return;
+    if (document.querySelector(".legal")) return;
+    try { if (localStorage.getItem(KEY)) return; } catch (e) { return; }
+
+    var ro = document.documentElement.lang === "ro";
+    var t = ro ? {
+      tag: "Preț de lansare · până pe 30 iunie 2027",
+      title: "Plătești o dată. E al tău pentru totdeauna.",
+      lead: "WalkMeasure Pro pe viață: toate funcțiile Pro și toate actualizările viitoare, cu o singură plată.",
+      price: "249,99 lei", once: "o singură dată",
+      note: "Cam cât un an de Pro Lunar, plătit o singură dată.",
+      items: ["Proiecte nelimitate, pentru fiecare lucrare", "Export PDF, CSV și DXF",
+              "Toate actualizările viitoare incluse", "Fără abonament, nimic de reînnoit"],
+      later: "Poate mai târziu", close: "Închide",
+      foot: "Primul proiect e gratuit, ca să-l încerci întâi pe terenul tău. Pro pe viață se cumpără din aplicație; App Store îți arată prețul final înainte să confirmi.",
+      alt: "Descarcă din App Store", badge: "app-store-badge-ro.svg", ct: "web_offer_ro"
+    } : {
+      tag: "Launch price · until 30 June 2027",
+      title: "Pay once. It's yours for good.",
+      lead: "WalkMeasure Pro Lifetime: every Pro feature and every future update, for one payment.",
+      price: "$49.99", once: "once",
+      note: "About what a year of Pro Monthly costs, paid once.",
+      items: ["Unlimited projects, for every job", "PDF, CSV and DXF exports",
+              "Every future update included", "No subscription, nothing to renew"],
+      later: "Maybe later", close: "Close",
+      foot: "Your first project is free, so try it on your own land first. Lifetime is bought in the app; the App Store shows your final price before you confirm.",
+      alt: "Download on the App Store", badge: "app-store-badge-en.svg", ct: "web_offer_en"
+    };
+
+    // The page's own App Store link (it carries the campaign token), tagged as this offer.
+    var link = document.querySelector("a[data-appstore]");
+    var href = link ? link.getAttribute("href").replace(/([?&]ct=)[^&]*/, "$1" + t.ct)
+      : "https://apps.apple.com/app/id6825132676";
+    var pageBadge = document.querySelector(".store-badge img");
+    var badgeSrc = pageBadge ? pageBadge.src.replace(/app-store-badge-[a-z]+\.svg/, t.badge) : "/assets/img/" + t.badge;
+
+    var dialog = document.createElement("dialog");
+    dialog.className = "offer";
+    dialog.setAttribute("aria-labelledby", "offer-title");
+    dialog.innerHTML =
+      '<div class="offer-body">' +
+        '<button class="offer-close" type="button" data-close>' +
+          '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>' +
+        '</button>' +
+        '<span class="sticker yellow offer-tag"></span>' +
+        '<h2 id="offer-title"></h2>' +
+        '<p class="offer-lead"></p>' +
+        '<p class="offer-price"><strong></strong> <span></span></p>' +
+        '<p class="offer-note"></p>' +
+        '<ul></ul>' +
+        '<div class="offer-actions">' +
+          '<a class="store-badge" data-buy><img width="162" height="54"></a>' +
+          '<button class="btn offer-later" type="button" data-close></button>' +
+        '</div>' +
+        '<p class="offer-foot"></p>' +
+      '</div>';
+    var q = function (sel) { return dialog.querySelector(sel); };
+    q(".offer-close").setAttribute("aria-label", t.close);
+    q(".offer-tag").textContent = t.tag;
+    q("h2").textContent = t.title;
+    q(".offer-lead").textContent = t.lead;
+    q(".offer-price strong").textContent = t.price;
+    q(".offer-price span").textContent = t.once;
+    q(".offer-note").textContent = t.note;
+    t.items.forEach(function (text) {
+      var li = document.createElement("li");
+      li.textContent = text;
+      q("ul").appendChild(li);
+    });
+    q("[data-buy]").href = href;
+    q("[data-buy] img").src = badgeSrc;
+    q("[data-buy] img").alt = t.alt;
+    q(".offer-later").textContent = t.later;
+    q(".offer-foot").textContent = t.foot;
+
+    var seen = function () { try { localStorage.setItem(KEY, String(Date.now())); } catch (e) {} };
+    var wide = window.matchMedia("(min-width: 700px)");
+    dialog.addEventListener("close", seen);
+    dialog.addEventListener("click", function (event) {
+      // A click on a close button, or on the dimmed page around the dialog.
+      if (event.target.closest("[data-close]") || event.target === dialog) dialog.close();
+      if (event.target.closest("[data-buy]")) seen();
+    });
+    // The phone sheet isn't modal, so Escape is handled here.
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && dialog.open) dialog.close();
+    });
+
+    var open = function () {
+      if (document.visibilityState !== "visible" || dialog.open) return;
+      try { if (localStorage.getItem(KEY)) return; } catch (e) { return; }
+      document.body.appendChild(dialog);
+      if (wide.matches) dialog.showModal(); else dialog.show();
+    };
+    var later = function () { setTimeout(open, 2500); };
+    if (document.readyState === "complete") later(); else window.addEventListener("load", later, { once: true });
+  })();
+
   var year = document.querySelector("[data-year]");
   if (year) year.textContent = new Date().getFullYear();
 })();
