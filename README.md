@@ -17,8 +17,14 @@ The site is light only, also when the visitor's system is in dark mode.
 website/
 ├── index.html               English home page
 ├── privacy.html             English privacy page
+├── terms.html               English terms and refunds page (with the legal identity)
 ├── ro/index.html            Romanian home page
 ├── ro/confidentialitate.html  Romanian privacy page
+├── ro/termeni.html          Romanian terms and refunds page
+├── guides/, ro/ghiduri/     measuring guides (built by marketing/guides-src)
+├── tools/, ro/instrumente/  free calculators (built by marketing/tools-src)
+├── sitemap.xml, llms.txt    written by scripts/seo.py build (see "SEO")
+├── <32 hex>.txt             the IndexNow key (see "SEO"); keep it
 ├── en/, confidentialitate.html  old addresses, forwarding to the pages above (keep them)
 └── assets/
     ├── styles.css           all styles (light + dark mode)
@@ -31,9 +37,11 @@ website/
 
 ## Cache busting
 
-The pages load `assets/styles.css?v=24` and `assets/site.js?v=22`. When you change either
-file, raise the number in all five pages (both home pages, both privacy pages, 404) so
-browsers and GitHub Pages' cache fetch the new version.
+The pages load `assets/styles.css?v=35` and `assets/site.js?v=28`. When you change either
+file, raise the number in every page (both home pages, both privacy pages, both terms pages, 404)
+and in the two generators (`STYLES_V` / `SITE_JS_V` in `marketing/tools-src/gen/build.js`, the
+`<link>` lines in `marketing/guides-src/build.py`), so browsers and GitHub Pages' cache fetch
+the new version.
 
 ## Content-Security-Policy
 
@@ -51,6 +59,46 @@ python3 -m http.server 8765 --directory website
 
 Then open http://localhost:8765 (EN) and http://localhost:8765/ro/ (RO).
 
+## SEO
+
+The plan behind the pages (which query each page targets, titles, links) is in
+`marketing/seo/` (`keyword-map.md`; `README.md` for Search Console, Bing and launch-day steps).
+
+**After editing any page, run `python3 scripts/seo.py build`, then commit `website/` and
+`scripts/seo-state.json` together.** It rewrites three things from the pages:
+
+- the FAQ JSON-LD of both home pages, from their visible FAQ (Google requires the two to match
+  word for word), and the WebPage name and description, from the title and meta description;
+- `sitemap.xml`, with every page's en/ro/x-default pair and a `<lastmod>` that changes only when
+  the page's own text changes (not for a cache number or a footer edit);
+- the page list at the end of `llms.txt`, a plain-text summary of the product for AI assistants
+  and answer engines. The facts above its marker are hand-written: keep them to what the home page
+  says (no accuracy figures, no survey claims).
+
+`python3 scripts/seo.py check` looks for missing titles, descriptions and canonicals, hreflang
+pairs that don't point back, more or less than one H1, JSON-LD that doesn't parse, a FAQ JSON-LD
+that differs from the visible FAQ, broken internal links and files `build` would change.
+`publish-website.sh` runs it and refuses to publish on an error.
+
+**The guides and calculators are generated.** Edit them in `marketing/guides-src/` and
+`marketing/tools-src/`, rebuild there (each README says how), then copy them in with
+`scripts/sync-generated-pages.sh` and run `scripts/seo.py build`. The generators write into
+`marketing/site-additions/`; never copy that whole folder over `website/`, because its home,
+privacy and 404 pages are older than the ones here.
+
+**IndexNow.** After each publish, the script sends the pages that changed to IndexNow, which
+Bing, Yandex, Seznam and Naver share, so they recrawl within hours. It proves the request is ours
+with the key file at the site root (`<key>.txt`, holding the same key); don't delete or rename it.
+Google doesn't take IndexNow and reads `sitemap.xml` instead. To send every page again by hand:
+`python3 scripts/seo.py indexnow`.
+
+**What each page carries:** a title that opens with the searched words and ends with the brand, a
+meta description under about 155 characters, a canonical URL, hreflang pairs where an English and
+a Romanian page match, Open Graph and X cards with a 1200 × 630 image, `robots` set to allow large
+image previews, and JSON-LD (Organization, WebSite and the app on the home pages; Article,
+BreadcrumbList and FAQPage on guides; WebApplication on calculators). Don't add star ratings or
+review counts to the JSON-LD until the page shows real ones.
+
 ## Old addresses
 
 English used to live under `/en/` and the Romanian privacy page at the root. The pages at
@@ -58,13 +106,34 @@ English used to live under `/en/` and the Romanian privacy page at the root. The
 new addresses. Keep them: the app's Settings and Pro screen link to
 `https://walkmeasure.com/en/privacy.html` and `https://walkmeasure.com/en/#faq`.
 
-## Before publishing — replace the placeholders
+## Before publishing
 
-Search both languages for these and replace them:
+The App Store link is in (https://apps.apple.com/app/id6825132676, live since 15 December 2026):
+every `data-appstore` button, the Smart App Banner meta tag and the home pages' JSON-LD. The guides
+and calculators take it from `marketing/guides-src/build.py` (`STORE`) and
+`marketing/tools-src/config.js` (`appStoreUrl`).
 
-| What                          | Where                        | Replace with                                                                                                            |
-| ----------------------------- | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| `href="#start" data-appstore` | hero button, both home pages | the App Store link once the app is live, and Apple's official "Download on the App Store" badge (Apple Marketing Tools) |
+Nothing is missing any more. `assets/img/anpc-sal.png` is ANPC's official SAL pictogram
+(https://www.anpc.ro/download/sal/SAL-PICTOGRAMA.png, from https://www.anpc.ro/sal, downloaded 21
+December 2026). Their file is 201 × 50 px and the order asks for 250 × 50, so the artwork sits
+unchanged on a transparent 250 × 50 canvas.
+
+**Published on 21 December 2026, while the App Store still had 1.1.** Everything that arrives with 1.2
+is marked "from 1.2" / "Coming in version 1.2" (home pages, terms, `llms.txt`), all in commit
+`acbde5b`. When 1.2 is on the App Store: `git revert acbde5b`, `python3 scripts/seo.py build`, commit,
+`scripts/publish-website.sh`.
+
+The App Store buttons are plain links. To see in App Analytics which pages bring downloads, put
+the `pt=` number from an App Store Connect campaign link in `appStoreProviderToken`
+(`marketing/tools-src/config.js`) and `PROVIDER_TOKEN` (`marketing/guides-src/build.py`), and add
+`?pt=…&ct=web_home_en&mt=8` (`_ro`) to the home pages' buttons.
+
+The pages name the developer and the contact email. Notes on the legal pages: `docs/LEGAL_CHECKLIST.md`
+in the app repository.
+
+`scripts/publish-website.sh`
+refuses to publish while any `{{…}}` is left in `website/` or the badge file is missing.
+Why each item is there: `docs/LEGAL_CHECKLIST.md`.
 
 To publish accuracy figures, use your own field results (taped side vs. measured side)
 and add them to the FAQ answer "Cât de precisă este?" / "How accurate is it?".
@@ -123,9 +192,11 @@ The prompt: `marketing/video/why/`.
 
 The `#pricing` section and the "Cât costă? / How much does it cost?" and "Pot plăti o
 singură dată? / Can I pay once?" answers show 19,99 lei and $3.99 a month for Pro Monthly,
-and 249,99 lei and $49.99 once for Pro Lifetime, a limited-time offer (the Lifetime card's
-"Limited time" sticker and note, and the "Can I pay once?" answer, say so). If you change a price in App Store
-Connect, update both pages (the app itself always shows the App Store's prices).
+and 249,99 lei and $49.99 once for Pro Lifetime, at the launch price until 30 June 2027 (the
+Lifetime card's "Launch price" sticker and note, the "Can I pay once?" answer, the JSON-LD
+`priceValidUntil` and `llms.txt` say so; search for `2027` to find them all). Never go back to an
+undated "limited time": EU and UK consumer law treat it as fake urgency. If you change a price in
+App Store Connect, update both pages (the app itself always shows the App Store's prices).
 
 The home pages follow a one-page business plan: a specific customer (people who quote
 by the square meter), the expensive problem (a wrong area), the narrow promise (the

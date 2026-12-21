@@ -2,14 +2,228 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://walkmeasure.com/</loc>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://walkmeasure.com/"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://walkmeasure.com/ro/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://walkmeasure.com/"/>
+  </url>
+  <url>
+    <loc>https://walkmeasure.com/guides/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://walkmeasure.com/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://walkmeasure.com/ro/ghiduri/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://walkmeasure.com/guides/"/>
+  </url>
+  <url>
+    <loc>https://walkmeasure.com/guides/how-to-measure-a-lawn-for-turf-or-sod/</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://walkmeasure.com/guides/how-to-measure-yard-slope/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://walkmeasure.com/guides/how-to-measure-yard-slope/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://walkmeasure.com/ro/ghiduri/panta-teren/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://walkmeasure.com/guides/how-to-measure-yard-slope/"/>
+  </url>
+  <url>
+    <loc>https://walkmeasure.com/guides/measure-land-by-walking/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://walkmeasure.com/guides/measure-land-by-walking/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://walkmeasure.com/ro/ghiduri/masurare-teren-cu-telefonul/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://walkmeasure.com/guides/measure-land-by-walking/"/>
+  </url>
+  <url>
+    <loc>https://walkmeasure.com/guides/measuring-wheel-app/</loc>
+    <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://walkmeasure.com/privacy.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://walkmeasure.com/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://walkmeasure.com/ro/confidentialitate.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://walkmeasure.com/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://walkmeasure.com/terms.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://walkmeasure.com/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://walkmeasure.com/ro/termeni.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://walkmeasure.com/terms.html"/>
+  </url>
+  <url>
+    <loc>https://walkmeasure.com/tools/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://walkmeasure.com/tools/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://walkmeasure.com/ro/instrumente/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://walkmeasure.com/tools/"/>
+  </url>
+  <url>
+    <loc>https://walkmeasure.com/tools/area-converter/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://walkmeasure.com/tools/area-converter/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://walkmeasure.com/ro/instrumente/convertor-suprafata/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://walkmeasure.com/tools/area-converter/"/>
+  </url>
+  <url>
+    <loc>https://walkmeasure.com/tools/fence-calculator/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://walkmeasure.com/tools/fence-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://walkmeasure.com/ro/instrumente/calculator-gard/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://walkmeasure.com/tools/fence-calculator/"/>
+  </url>
+  <url>
+    <loc>https://walkmeasure.com/tools/irregular-area-calculator/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://walkmeasure.com/tools/irregular-area-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://walkmeasure.com/ro/instrumente/calculator-suprafata-teren/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://walkmeasure.com/tools/irregular-area-calculator/"/>
+  </url>
+  <url>
+    <loc>https://walkmeasure.com/tools/mulch-gravel-soil-calculator/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://walkmeasure.com/tools/mulch-gravel-soil-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://walkmeasure.com/ro/instrumente/calculator-pietris-pamant-mulci/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://walkmeasure.com/tools/mulch-gravel-soil-calculator/"/>
+  </url>
+  <url>
+    <loc>https://walkmeasure.com/tools/paver-calculator/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://walkmeasure.com/tools/paver-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://walkmeasure.com/ro/instrumente/calculator-pavele/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://walkmeasure.com/tools/paver-calculator/"/>
+  </url>
+  <url>
+    <loc>https://walkmeasure.com/tools/quote-cheat-sheet/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://walkmeasure.com/tools/quote-cheat-sheet/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://walkmeasure.com/ro/instrumente/fisa-oferta/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://walkmeasure.com/tools/quote-cheat-sheet/"/>
+  </url>
+  <url>
+    <loc>https://walkmeasure.com/tools/slope-calculator/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://walkmeasure.com/tools/slope-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://walkmeasure.com/ro/instrumente/calculator-panta/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://walkmeasure.com/tools/slope-calculator/"/>
+  </url>
+  <url>
+    <loc>https://walkmeasure.com/tools/sod-turf-calculator/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://walkmeasure.com/tools/sod-turf-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://walkmeasure.com/ro/instrumente/calculator-gazon-rulou/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://walkmeasure.com/tools/sod-turf-calculator/"/>
   </url>
   <url>
     <loc>https://walkmeasure.com/ro/</loc>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://walkmeasure.com/"/>
     <xhtml:link rel="alternate" hreflang="ro" href="https://walkmeasure.com/ro/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://walkmeasure.com/"/>
   </url>
-  <url><loc>https://walkmeasure.com/privacy.html</loc></url>
-  <url><loc>https://walkmeasure.com/ro/confidentialitate.html</loc></url>
+  <url>
+    <loc>https://walkmeasure.com/ro/confidentialitate.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://walkmeasure.com/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://walkmeasure.com/ro/confidentialitate.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://walkmeasure.com/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://walkmeasure.com/ro/ghiduri/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://walkmeasure.com/guides/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://walkmeasure.com/ro/ghiduri/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://walkmeasure.com/guides/"/>
+  </url>
+  <url>
+    <loc>https://walkmeasure.com/ro/ghiduri/ce-masori-singur-inainte-de-topograf/</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://walkmeasure.com/ro/ghiduri/masurare-teren-cu-telefonul/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://walkmeasure.com/guides/measure-land-by-walking/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://walkmeasure.com/ro/ghiduri/masurare-teren-cu-telefonul/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://walkmeasure.com/guides/measure-land-by-walking/"/>
+  </url>
+  <url>
+    <loc>https://walkmeasure.com/ro/ghiduri/panta-teren/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://walkmeasure.com/guides/how-to-measure-yard-slope/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://walkmeasure.com/ro/ghiduri/panta-teren/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://walkmeasure.com/guides/how-to-measure-yard-slope/"/>
+  </url>
+  <url>
+    <loc>https://walkmeasure.com/ro/ghiduri/suprafata-teren-neregulat/</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://walkmeasure.com/ro/instrumente/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://walkmeasure.com/tools/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://walkmeasure.com/ro/instrumente/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://walkmeasure.com/tools/"/>
+  </url>
+  <url>
+    <loc>https://walkmeasure.com/ro/instrumente/calculator-gard/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://walkmeasure.com/tools/fence-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://walkmeasure.com/ro/instrumente/calculator-gard/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://walkmeasure.com/tools/fence-calculator/"/>
+  </url>
+  <url>
+    <loc>https://walkmeasure.com/ro/instrumente/calculator-gazon-rulou/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://walkmeasure.com/tools/sod-turf-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://walkmeasure.com/ro/instrumente/calculator-gazon-rulou/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://walkmeasure.com/tools/sod-turf-calculator/"/>
+  </url>
+  <url>
+    <loc>https://walkmeasure.com/ro/instrumente/calculator-panta/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://walkmeasure.com/tools/slope-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://walkmeasure.com/ro/instrumente/calculator-panta/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://walkmeasure.com/tools/slope-calculator/"/>
+  </url>
+  <url>
+    <loc>https://walkmeasure.com/ro/instrumente/calculator-pavele/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://walkmeasure.com/tools/paver-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://walkmeasure.com/ro/instrumente/calculator-pavele/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://walkmeasure.com/tools/paver-calculator/"/>
+  </url>
+  <url>
+    <loc>https://walkmeasure.com/ro/instrumente/calculator-pietris-pamant-mulci/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://walkmeasure.com/tools/mulch-gravel-soil-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://walkmeasure.com/ro/instrumente/calculator-pietris-pamant-mulci/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://walkmeasure.com/tools/mulch-gravel-soil-calculator/"/>
+  </url>
+  <url>
+    <loc>https://walkmeasure.com/ro/instrumente/calculator-suprafata-teren/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://walkmeasure.com/tools/irregular-area-calculator/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://walkmeasure.com/ro/instrumente/calculator-suprafata-teren/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://walkmeasure.com/tools/irregular-area-calculator/"/>
+  </url>
+  <url>
+    <loc>https://walkmeasure.com/ro/instrumente/convertor-suprafata/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://walkmeasure.com/tools/area-converter/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://walkmeasure.com/ro/instrumente/convertor-suprafata/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://walkmeasure.com/tools/area-converter/"/>
+  </url>
+  <url>
+    <loc>https://walkmeasure.com/ro/instrumente/fisa-oferta/</loc>
+    <lastmod>2026-12-15</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://walkmeasure.com/tools/quote-cheat-sheet/"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://walkmeasure.com/ro/instrumente/fisa-oferta/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://walkmeasure.com/tools/quote-cheat-sheet/"/>
+  </url>
+  <url>
+    <loc>https://walkmeasure.com/ro/termeni.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://walkmeasure.com/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="ro" href="https://walkmeasure.com/ro/termeni.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://walkmeasure.com/terms.html"/>
+  </url>
 </urlset>

@@ -1,0 +1,74 @@
+# WalkMeasure
+
+> WalkMeasure is a measuring toolbox for the iPhone: a way to measure a plot, a lawn or a job site without buying a dedicated motion-measuring device. It measures area, sides and slopes with the phone's own motion sensors. You set the iPhone down at each corner and carry it to the next; back at the start, the app closes the outline and shows each result with its margin of error. No GPS or camera needed, and no extra device to buy. The first project is free.
+
+The app is on the App Store (https://apps.apple.com/app/id6825132676), for iPhone with iOS 17 or later. Its screens are in English; this site is in English and Romanian.
+
+## Key facts
+
+- For: people who quote by the square meter: landscapers and gardeners (lawns, beds, paving, fences), builders and renovators, estate agents and landowners, farmers and smallholders.
+- The App Store has version 1.1. Level, Pile volume, Hole volume, the satellite map, KML and GeoJSON export, and one free project of each kind (instead of one free project) come with version 1.2, which is not out yet.
+- The seven tools, the last three from version 1.2: Outline (area, perimeter and sides), Heights & slopes (slope map, contour lines, 3D), Floor plan (rooms, doors, windows), Tape measure (free with no limit), Level (the fall of a surface, pipe or board in percent, degrees, mm per meter and ratio, with a target fall; free with no limit), Pile volume and Hole volume (iPhones with LiDAR).
+- Compared with a dedicated motion-measuring device: both are carried from point to point and measure with motion sensors. A dedicated device costs hundreds of dollars and is the better choice for measuring all day, for wet or rough ground, or when a manufacturer's accuracy specification is needed. WalkMeasure needs only the iPhone.
+- How it measures: calibrate the iPhone once (rest it on each of its six sides, about a minute in all). Then set it down at each corner of the plot and carry it to the next. A selfie stick helps reach the corners without bending down, but is optional.
+- What it uses: measuring uses only the iPhone's accelerometer and gyroscope. It never uses the camera or GPS to measure and needs no internet, so it works indoors, under trees and where GPS is weak. If the user allows location, the app also notes where a project was measured (GPS and compass), only to show it on a satellite map; that stays on the phone. A project can also be placed on the map by hand. The only exceptions to "no camera" are the Pile volume and Hole volume tools: on iPhones with a LiDAR scanner, it scans a heap, pit or trench with the camera and LiDAR to estimate its volume; nothing is recorded or sent.
+- How far to trust it: accuracy depends on calibration and on how you measure; more points with shorter gaps give better results. Every result shows its margin of error, and returning to the starting corner checks it. Check critical dimensions with a tape measure.
+- What it is not: results are estimates from the phone's motion sensors and do not replace a licensed survey. Land registry, cadastre and sale documents need a licensed surveyor.
+- Free (from version 1.2; in 1.1, one project, floor plans only in Pro): one project of each kind (an outline, heights and slopes, a floor plan) and the tape measure and the level as often as you like, with the area, perimeter and side lengths, heights and slopes (slope map, contour lines, 3D), calibration and the start–finish check, the project on a satellite map, a plan image with the WalkMeasure mark, and one pile scan and one hole scan.
+- Pro: unlimited projects and floor plans, PDF, CSV, DXF, KML and GeoJSON export, the volume of piles, pits and trenches (LiDAR iPhones: cubic meters, tonnes, truckloads), and images without the mark. Pro Monthly is $3.99 a month (19,99 lei); Pro Lifetime is a one-time purchase of $49.99 (249,99 lei) at the launch price until 30 June 2027, and it stays the buyer's after that date. Both are sold through the App Store, which shows the final price in the buyer's currency.
+- Privacy: measurements stay on the iPhone. No account, no ads, no analytics. This website sets no cookies and loads nothing from other sites.
+- Contact: contact@walkmeasure.com
+
+<!-- Everything below is written by scripts/seo.py build. -->
+
+## Main pages
+
+- [Measure land area with your iPhone — no tape, no GPS | WalkMeasure](https://walkmeasure.com/): Measure land area, sides and slopes with the iPhone you already own. A full measuring toolbox, with no expensive device to buy. First project free.
+- [Măsurare teren cu iPhone-ul — fără ruletă, fără GPS | WalkMeasure](https://walkmeasure.com/ro/): Măsori suprafața, laturile și pantele unui teren cu iPhone-ul pe care îl ai deja. O trusă de măsurat întreagă, fără aparate scumpe. Primul proiect gratuit.
+
+## Guides (English)
+
+- [Measuring Guides for Yards, Lawns and Land](https://walkmeasure.com/guides/): Plain guides to measuring outdoor jobs: yard slope and drainage, land by walking, lawns for sod or turf, and measuring wheel apps. Ordinary tools first.
+- [How to Measure a Lawn for Sod or Turf, and How Much to Buy](https://walkmeasure.com/guides/how-to-measure-a-lawn-for-turf-or-sod/): Measure any lawn for sod or turf: split it into shapes, use offsets for curves, add 5–15% for cuts, then round up to rolls and pallets. Worked examples.
+- [How to Measure Yard Slope for Drainage: 3 Methods](https://walkmeasure.com/guides/how-to-measure-yard-slope/): Measure your yard's slope with stakes and string, a long level or a water level. The falls to aim for around a house, a patio and a lawn, with an example.
+- [How to Measure Land by Walking: Pacing, GPS or Phone](https://walkmeasure.com/guides/measure-land-by-walking/): Three ways to measure a plot by walking it: pacing, a GPS app or a motion-sensor app. How to turn the sides into an area, and how far to trust each method.
+- [Measuring Wheel App or a Real Wheel: When Each Is Better](https://walkmeasure.com/guides/measuring-wheel-app/): How phone measuring wheel apps work (GPS, camera or motion sensors), how to test one against a tape, and the jobs where a real wheel is still better.
+
+## Free calculators (English)
+
+- [Free Calculators for Plots, Lawns, Fences and Paving](https://walkmeasure.com/tools/): Free calculators for outdoor jobs: irregular plot area, sod, gravel and mulch, fence posts, pavers, slope and area units, plus a quote cheat sheet.
+- [Area Converter: m², ft², yd², Acres, Hectares, Ares](https://walkmeasure.com/tools/area-converter/): Convert area between square meters, square feet, square yards, acres, hectares and ares. Type in any box and the others update as you type.
+- [Fence Calculator: How Many Posts, Panels and Rails](https://walkmeasure.com/tools/fence-calculator/): Count fence posts, panels, rails or mesh rolls from the length of the run, with corners and gates. In feet or meters, free, and it shows the working.
+- [Irregular Area Calculator: Plots in m², ft² and Acres](https://walkmeasure.com/tools/irregular-area-calculator/): Work out the area of an irregular plot from four sides and a diagonal, from triangles or from corner points. In m², ft², acres and hectares. Free.
+- [Mulch, Gravel & Soil Calculator: Volume, Bags, Tons](https://walkmeasure.com/tools/mulch-gravel-soil-calculator/): How much gravel, topsoil or mulch to buy: cubic meters or yards, tons and bags from the area and depth. Typical densities, all editable.
+- [Paver Calculator: How Many Pavers and How Much Base](https://walkmeasure.com/tools/paver-calculator/): How many pavers or block paving to order for a patio or drive, with joints and cuts, plus the sub-base and sand bed. Metric or imperial, free.
+- [Measure-to-Quote Cheat Sheet: Free A4 PDF | WalkMeasure](https://walkmeasure.com/tools/quote-cheat-sheet/): A free one-page A4 sheet for quoting outdoor work: area and volume conversions, waste factors, material densities, slopes and an on-site checklist.
+- [Slope Calculator: Percent, Degrees, Ratio, Inches per Foot](https://walkmeasure.com/tools/slope-calculator/): Convert slope between percent grade, degrees, 1:n ratio and inches per foot, or work it out from rise and run, with rule-of-thumb drainage falls.
+- [Sod Calculator: Turf Rolls, Pallets and Cost | WalkMeasure](https://walkmeasure.com/tools/sod-turf-calculator/): How much sod or turf to order: rolls or slabs, pallets and cost from the lawn area, with typical US, UK and Australian sizes you can change.
+
+## Ghiduri (Romanian guides)
+
+- [Ghiduri de măsurare: teren, suprafață, pantă](https://walkmeasure.com/ro/ghiduri/): Ghiduri simple: cum măsori un teren cu telefonul, cum calculezi suprafața unui teren neregulat, cum măsori panta și ce faci singur înainte de topograf.
+- [Ce măsori singur înainte să chemi topograful](https://walkmeasure.com/ro/ghiduri/ce-masori-singur-inainte-de-topograf/): Ce poți măsura singur la un teren și ce face doar topograful: cadastru, intabulare, plan de situație. Cât costă, cât durează și ce acte pregătești.
+- [Măsurare teren cu telefonul: hartă, GPS sau senzori](https://walkmeasure.com/ro/ghiduri/masurare-teren-cu-telefonul/): Măsurarea unui teren cu telefonul: pe hartă, cu GPS-ul sau cu senzorii de mișcare. Ce dă fiecare metodă, cât te bazezi pe ea și când îți trebuie topograf.
+- [Panta terenului: cum o măsori și cât trebuie pentru ape](https://walkmeasure.com/ro/ghiduri/panta-teren/): Cum măsori panta terenului cu țăruși, sfoară și nivelă, cu dreptarul sau cu furtunul cu apă, și cât trebuie să coboare terenul ca să se scurgă apa.
+- [Suprafața unui teren neregulat: cum o calculezi din laturi](https://walkmeasure.com/ro/ghiduri/suprafata-teren-neregulat/): Suprafața unui teren cu patru laturi inegale: măsori laturile și o diagonală și aduni două triunghiuri. Formula lui Heron, cu exemplu calculat pas cu pas.
+
+## Calculatoare gratuite (Romanian calculators)
+
+- [Calculatoare gratuite pentru teren, gazon, gard și pavele](https://walkmeasure.com/ro/instrumente/): Calculatoare gratuite pentru lucrări de exterior: suprafață teren, gazon rulou, pietriș, gard, pavele, pantă și unități, plus o fișă pentru ofertă.
+- [Calculator gard: stâlpi, panouri și role de plasă](https://walkmeasure.com/ro/instrumente/calculator-gard/): Câți stâlpi, panouri bordurate, rigle sau role de plasă îți trebuie pentru gard, din lungime, colțuri și porți. Gratuit, cu tot calculul la vedere.
+- [Calculator gazon rulou: câte role și paleți îți trebuie](https://walkmeasure.com/ro/instrumente/calculator-gazon-rulou/): Află câte role de gazon rulou comanzi pentru suprafața ta, câți paleți înseamnă și cât costă. Rulou standard de 0,4 × 2,5 m, pe care îl poți schimba.
+- [Calculator pantă: procente, grade și raport 1:n](https://walkmeasure.com/ro/instrumente/calculator-panta/): Transformă panta din procente în grade și raport 1:n sau calculeaz-o din diferența de nivel și lungime, cu reguli practice pentru scurgerea apei.
+- [Calculator pavele: câte pavele și cât balast îți trebuie](https://walkmeasure.com/ro/instrumente/calculator-pavele/): Câte pavele comanzi pentru o terasă sau o alee, cu rosturi și pierderi la tăieturi, plus volumul de balast și nisip de sub ele. Gratuit.
+- [Calculator pietriș, pământ și mulci: mc, saci și tone](https://walkmeasure.com/ro/instrumente/calculator-pietris-pamant-mulci/): Câți mc, câte tone și câți saci de pietriș, nisip, balast, pământ vegetal sau mulci îți trebuie, din suprafață și grosimea stratului. Gratuit.
+- [Calculator suprafață teren neregulat: mp, ari, hectare](https://walkmeasure.com/ro/instrumente/calculator-suprafata-teren/): Calculează suprafața unui teren neregulat din patru laturi și o diagonală, din triunghiuri sau din coordonate. Rezultatul în mp, ari și hectare.
+- [Convertor suprafață: mp, ari, hectare și pogoane](https://walkmeasure.com/ro/instrumente/convertor-suprafata/): Cât e un ar, un hectar sau un pogon în mp? Transformă suprafața între mp, ari, hectare, pogoane, picioare pătrate și acri. Scrii în orice căsuță.
+- [Fișă măsurare și ofertă: PDF A4 gratuit | WalkMeasure](https://walkmeasure.com/ro/instrumente/fisa-oferta/): O fișă A4 gratuită pentru oferte la lucrări de exterior: transformări de suprafață și volum, pierderi, densități, pante și o listă de verificare.
+
+## Policies
+
+- [Privacy policy — WalkMeasure](https://walkmeasure.com/privacy.html): How WalkMeasure handles your data: measurements stay on your iPhone, with no account, no ads and no analytics. Privacy policy for the app and this site.
+- [Terms and refunds — WalkMeasure](https://walkmeasure.com/terms.html): Terms for WalkMeasure: who sells Pro, how to cancel or get a refund, what Lifetime means, and how far to trust the measurements.
+- [Confidențialitate — WalkMeasure](https://walkmeasure.com/ro/confidentialitate.html): Cum tratează WalkMeasure datele tale: măsurătorile rămân pe iPhone, fără cont, fără reclame și fără analiză de trafic. Politica aplicației și a site-ului.
+- [Termeni și rambursări — WalkMeasure](https://walkmeasure.com/ro/termeni.html): Termenii WalkMeasure: cine vinde Pro, cum anulezi sau ceri banii înapoi, ce înseamnă „pe viață” și cât te poți baza pe măsurători.

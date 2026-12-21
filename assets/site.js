@@ -2,17 +2,33 @@
 (function () {
   document.documentElement.classList.remove("no-js");
 
-  // Every load starts at the top: no restored scroll position after a
-  // refresh, and no jump to a section left in the address (#pricing).
+  // A refresh or Back starts at the top: no restored scroll position, and no
+  // jump to a section left in the address (#pricing) by an earlier click.
+  // A fresh visit to a section (/#start from a calculator or a guide, /#faq
+  // from the app) is a link someone followed on purpose, so it lands there.
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   var hadHash = location.hash !== "";
-  if (hadHash) history.replaceState(null, "", location.pathname + location.search);
+  var visit = window.performance && performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null;
+  var fresh = visit ? visit.type === "navigate"
+    : !!(window.performance && performance.navigation && performance.navigation.type === 0);
+  var section = null;
+  if (fresh && location.hash.length > 1) {
+    try { section = document.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (e) {}
+  }
   function toTop() {
     // "instant": the page's smooth scrolling would otherwise animate it.
     window.scrollTo({ top: 0, left: 0, behavior: "instant" });
   }
-  toTop();
-  if (hadHash) window.addEventListener("load", toTop, { once: true });
+  if (section) {
+    // Again once fonts and images have settled, in case the section moved.
+    var toSection = function () { section.scrollIntoView({ block: "start", behavior: "instant" }); };
+    toSection();
+    window.addEventListener("load", toSection, { once: true });
+  } else {
+    if (hadHash) history.replaceState(null, "", location.pathname + location.search);
+    toTop();
+    if (hadHash) window.addEventListener("load", toTop, { once: true });
+  }
 
   // Header border once the page scrolls.
   var header = document.querySelector(".site-header");
@@ -548,13 +564,13 @@
   // Launch offer: one note about Pro Lifetime at its launch price, a moment after the page
   // opens. Shown once per browser: closing it leaves a note in localStorage, on the device
   // only (the privacy page says so). Never on the legal pages, never once the price has ended,
-  // A centred dialog on wide screens; on
+  // never to someone who came straight to the prices. A centred dialog on wide screens; on
   // phones a sheet at the bottom that leaves the page usable.
   (function launchOffer() {
     var ENDS = Date.UTC(2027, 5, 30, 21); // end of 30 June 2027, Romanian time (UTC+3)
     var KEY = "wm-offer-lifetime-2027";
     if (Date.now() >= ENDS || !window.HTMLDialogElement) return;
-    if (document.querySelector(".legal")) return;
+    if (document.querySelector(".legal") || (section && section.id === "pricing")) return;
     try { if (localStorage.getItem(KEY)) return; } catch (e) { return; }
 
     var ro = document.documentElement.lang === "ro";
@@ -564,7 +580,7 @@
       lead: "WalkMeasure Pro pe viață: toate funcțiile Pro și toate actualizările viitoare, cu o singură plată.",
       price: "249,99 lei", once: "o singură dată",
       note: "Cam cât un an de Pro Lunar, plătit o singură dată.",
-      items: ["Proiecte nelimitate, pentru fiecare lucrare", "Export PDF, CSV și DXF",
+      items: ["Proiecte nelimitate, pentru fiecare lucrare", "Export PDF, CSV, DXF și KML",
               "Toate actualizările viitoare incluse", "Fără abonament, nimic de reînnoit"],
       later: "Poate mai târziu", close: "Închide",
       foot: "Primul proiect e gratuit, ca să-l încerci întâi pe terenul tău. Pro pe viață se cumpără din aplicație; App Store îți arată prețul final înainte să confirmi.",
@@ -575,7 +591,7 @@
       lead: "WalkMeasure Pro Lifetime: every Pro feature and every future update, for one payment.",
       price: "$49.99", once: "once",
       note: "About what a year of Pro Monthly costs, paid once.",
-      items: ["Unlimited projects, for every job", "PDF, CSV and DXF exports",
+      items: ["Unlimited projects, for every job", "PDF, CSV, DXF and KML exports",
               "Every future update included", "No subscription, nothing to renew"],
       later: "Maybe later", close: "Close",
       foot: "Your first project is free, so try it on your own land first. Lifetime is bought in the app; the App Store shows your final price before you confirm.",
