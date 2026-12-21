@@ -282,8 +282,8 @@ section[id] { scroll-margin-top: calc(40px - var(--pad)); }
 
 .hero-title { text-align: center; position: relative; }
 .hero h1 { color: var(--green); }
-/* Two long lines: each fits on one line from tablets up, and wraps to two on phones. */
-.hero h1 { font-size: clamp(40px, 6.7vw, 104px); text-wrap: balance; }
+/* Kept modest: two short lines, on phones too. */
+.hero h1 { font-size: clamp(34px, 4.8vw, 72px); text-wrap: balance; }
 .hero h1 span { display: block; }
 .hero .stickers { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 28px; }
 .hero .stickers li { text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: var(--green); }
