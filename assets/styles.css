@@ -625,7 +625,7 @@ section[id] { scroll-margin-top: calc(40px - var(--pad)); }
 .note p { margin: 0; color: var(--muted); }
 @media (min-width: 900px) { .notes { grid-template-columns: repeat(3, 1fr); } }
 
-/* ---------- Features: six tiles, each with a small scene ----------
+/* ---------- Features: ten tiles, each with a small scene ----------
    The scenes are inline SVG. Without JavaScript, or for visitors who prefer less
    motion, each shows its finished picture. Otherwise it plays on a loop while its tile
    is on screen (site.js adds .anim to the list and .live to the tile). Every moving
@@ -670,10 +670,13 @@ section[id] { scroll-margin-top: calc(40px - var(--pad)); }
 @media (min-width: 700px) { .feats { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 1000px) {
   .feats { grid-template-columns: repeat(12, 1fr); }
-  .feat:nth-child(1), .feat:nth-child(4) { grid-column: span 7; }
-  .feat:nth-child(2), .feat:nth-child(3) { grid-column: span 5; }
-  .feat:nth-child(5), .feat:nth-child(6) { grid-column: span 6; }
+  .feat:nth-child(1), .feat:nth-child(4), .feat:nth-child(5), .feat:nth-child(8) { grid-column: span 7; }
+  .feat:nth-child(2), .feat:nth-child(3), .feat:nth-child(6), .feat:nth-child(7) { grid-column: span 5; }
+  .feat:nth-child(9), .feat:nth-child(10) { grid-column: span 6; }
 }
+/* The app's tools, named in one row above the tiles. */
+.toolbox { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 32px; padding: 0; }
+
 .feat {
   --tile: var(--card); --stroke: var(--ink); --soft: var(--green-soft); --quiet: var(--muted); --num: var(--green);
   display: flex; flex-direction: column; border-radius: var(--radius); overflow: hidden;
@@ -686,6 +689,10 @@ section[id] { scroll-margin-top: calc(40px - var(--pad)); }
 .feat.green { --tile: var(--green-band); --stroke: var(--on-green); --quiet: color-mix(in srgb, var(--on-green) 84%, transparent); --num: var(--yellow); border-color: var(--green-band); }
 .feat-area { --dur: 10s; }
 .feat-plan { --dur: 10s; }
+.feat-pile { --dur: 10s; }
+.feat-ditch { --dur: 10s; }
+.feat-level { --dur: 9s; }
+.feat-map { --dur: 9s; }
 .feat-loop { --dur: 9s; }
 .feat-stick { --dur: 9s; }
 .feat-export { --dur: 9s; }
@@ -738,7 +745,44 @@ section[id] { scroll-margin-top: calc(40px - var(--pad)); }
 .leaf-inner { transform-origin: 185px 172px; }
 .scene .room { font: 800 20px/1 var(--display); font-stretch: 88%; }
 
-/* 04 Closing the walk: one lap past the corners, back to A, and the walk's result. */
+/* 04 Sand pile: one lap around the heap (behind it, then in front), and it's measured. */
+.pile-body { fill: var(--soft); }
+.pile-edge { fill: none; stroke: var(--stroke); stroke-width: 3; stroke-linejoin: round; }
+.pile-mesh { fill: none; stroke: var(--green); stroke-width: 1.4; stroke-linejoin: round; }
+.pile-walker { transform: rotate(0deg) translateX(205px) rotate(0deg); }
+.pile-back, .pile-front, .ditch-phone { opacity: 0; }
+.feat-pile .tag rect { fill: var(--yellow); }
+.feat-pile .late rect { fill: var(--card); }
+
+/* 05 Ditch: the phone goes round the edge, then the ditch fills up, slice by slice. */
+.ditch-floor { fill: color-mix(in srgb, var(--paper) 10%, var(--ink)); }
+.ditch-wall { fill: color-mix(in srgb, var(--paper) 22%, var(--ink)); }
+.ditch-wall.w0 { fill: color-mix(in srgb, var(--paper) 30%, var(--ink)); }
+.ditch-edge { fill: none; stroke: var(--paper); stroke-width: 3; stroke-linejoin: round; }
+.slice { fill: color-mix(in srgb, var(--yellow) 26%, transparent); stroke: var(--yellow); stroke-width: 1.4; }
+.feat-ditch .tag rect { fill: var(--yellow); }
+
+/* 06 Level: the phone on its edge on a board that is lowered until the fall is right. */
+.level-board { fill: var(--soft); stroke: var(--stroke); stroke-width: 3; }
+.level-flat { stroke: var(--quiet); stroke-width: 2; stroke-dasharray: 5 6; }
+.level-arrow { fill: none; stroke: var(--green); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.level-rig { transform-box: view-box; transform-origin: 210px 178px; transform: rotate(5deg); }
+.scene .level-num { font: 800 46px/1 var(--display); font-stretch: 88%; fill: var(--on-green); }
+.level-3, .level-4 { opacity: 0; }
+
+/* 07 Satellite map: the drawing turns and settles on the place it was measured. */
+.map-land { fill: #7f9a63; }
+.map-field { fill: #a9b56f; }
+.map-rows { fill: none; stroke: #97a45f; stroke-width: 2; }
+.map-road { fill: none; stroke: #e6e0d0; stroke-width: 9; stroke-linejoin: round; }
+.map-roofs { fill: #b5654a; }
+.map-trees { fill: #4d6b3c; }
+.map-plot { transform: translate(212px, 176px) rotate(7deg); }
+.map-area { fill: color-mix(in srgb, var(--yellow) 45%, transparent); stroke: var(--yellow); stroke-width: 4; stroke-linejoin: round; }
+.map-dot { fill: #1f7ae0; stroke: #fff; stroke-width: 3; }
+.map-pulse { fill: none; stroke: #1f7ae0; stroke-width: 3; opacity: 0; }
+
+/* 08 Closing the walk: one lap past the corners, back to A, and the walk's result. */
 .loop-track { fill: none; stroke: var(--line); stroke-width: 2; stroke-dasharray: 2 7; }
 .loop-done { fill: none; stroke: var(--green); stroke-width: 5; }
 .loop-pulse { fill: none; stroke: var(--green); stroke-width: 3; }
@@ -747,7 +791,7 @@ section[id] { scroll-margin-top: calc(40px - var(--pad)); }
 .scene .loop-big { font: 800 50px/1 var(--display); font-stretch: 88%; letter-spacing: -.02em; fill: var(--green); }
 .scene .loop-small { font: 500 13px/1 var(--text); fill: var(--muted); }
 
-/* 05 Selfie stick: down on a stake, a buzz in the handle, lift and carry to the next. */
+/* 09 Selfie stick: down on a stake, a buzz in the handle, lift and carry to the next. */
 .ground { stroke: var(--line); stroke-width: 2; }
 .scene .stake-on { fill: var(--green); }
 .stick { stroke: var(--stroke); stroke-width: 4; stroke-linecap: round; }
@@ -756,7 +800,7 @@ section[id] { scroll-margin-top: calc(40px - var(--pad)); }
 .rig { transform: translate(370px, 211px); }
 .rig .body { fill: var(--stroke); }
 
-/* 06 Export: three files fan out of the phone and one is sent off. */
+/* 10 Export: three files fan out of the phone and one is sent off. */
 .device .frame { fill: none; stroke: var(--stroke); stroke-width: 3; }
 .device-plot { fill: color-mix(in srgb, var(--on-green) 22%, transparent); stroke: var(--stroke); stroke-width: 2; stroke-linejoin: round; }
 .device-btn { fill: var(--yellow); }
@@ -795,6 +839,35 @@ section[id] { scroll-margin-top: calc(40px - var(--pad)); }
   .feats.anim .door-arc { animation-name: door-arc; }
   .feats.anim .plan-windows { animation-name: plan-windows; }
   .feats.anim .room { animation-name: room; }
+
+  .feats.anim .pile-walker { animation-name: pile-walker; }
+  .feats.anim .pile-front { animation-name: pile-front; }
+  .feats.anim .pile-back { animation-name: pile-back; }
+  .feats.anim .pile-trail { animation-name: pile-trail; }
+  .feats.anim .pile-mesh { animation-name: pile-mesh; }
+  .feats.anim .pile-edge { animation-name: area-edge; }
+  .feats.anim .pile-tag, .feats.anim .ditch-tag { animation-name: volume-tag; }
+  .feats.anim .pile-tag.late { animation-name: volume-tag-late; }
+
+  .feats.anim .ditch-phone { animation-name: ditch-phone; }
+  .feats.anim .ditch-trail { animation-name: ditch-trail; }
+  .feats.anim .slice-1 { animation-name: slice-1; }
+  .feats.anim .slice-2 { animation-name: slice-2; }
+  .feats.anim .slice-3 { animation-name: slice-3; }
+  .feats.anim .slice-4 { animation-name: slice-4; }
+  .feats.anim .slice-5 { animation-name: slice-5; }
+
+  .feats.anim .level-rig { animation-name: level-rig; animation-timing-function: ease-in-out; }
+  .feats.anim .level-4 { animation-name: level-4; }
+  .feats.anim .level-3 { animation-name: level-3; }
+  .feats.anim .level-2 { animation-name: level-2; }
+  .feats.anim .level-screen { animation-name: level-screen; }
+  .feats.anim .feat-level .level-buzz { animation-name: level-buzz; }
+  .feats.anim .level-tag { animation-name: level-tag; }
+
+  .feats.anim .map-plot { animation-name: map-plot; animation-timing-function: ease-in-out; }
+  .feats.anim .map-dot { animation-name: map-dot; }
+  .feats.anim .map-pulse { animation-name: map-pulse; }
 
   .feats.anim .loop-trail { animation-name: loop-trail; }
   .feats.anim .loop-walker { animation-name: loop-walker; }
@@ -892,7 +965,55 @@ section[id] { scroll-margin-top: calc(40px - var(--pad)); }
 @keyframes plan-windows { 0%, 60% { opacity: 0; } 66%, 100% { opacity: 1; } }
 @keyframes room { 0%, 66% { opacity: 0; transform: translateY(6px); } 72%, 100% { opacity: 1; transform: translateY(0); } }
 
-/* 04: one lap from A, lighting each corner as the phone passes it; then the ring
+/* 04: the front half of the lap is drawn over the heap, the back half behind it. */
+@keyframes pile-walker {
+  0%, 6% { transform: rotate(0deg) translateX(205px) rotate(0deg); }
+  62%, 100% { transform: rotate(360deg) translateX(205px) rotate(-360deg); }
+}
+@keyframes pile-front { 0% { opacity: 0; } 4%, 34% { opacity: 1; } 34.1%, 100% { opacity: 0; } }
+@keyframes pile-back { 0%, 33.9% { opacity: 0; } 34%, 63% { opacity: 1; } 66%, 100% { opacity: 0; } }
+@keyframes pile-trail { 0%, 6% { stroke-dashoffset: 100; } 62%, 100% { stroke-dashoffset: 0; } }
+@keyframes pile-mesh { 0%, 6% { clip-path: inset(0 0 0 100%); } 34%, 100% { clip-path: inset(0 0 0 0); } }
+@keyframes volume-tag { 0%, 66% { transform: scale(0); } 70% { transform: scale(1.15); } 72%, 100% { transform: scale(1); } }
+@keyframes volume-tag-late { 0%, 72% { transform: scale(0); } 76% { transform: scale(1.15); } 78%, 100% { transform: scale(1); } }
+
+/* 05: round the edge at walking pace; the times match the side lengths. */
+@keyframes ditch-phone {
+  0% { opacity: 0; transform: translate(22.5px, 116.2px) scale(.4); }
+  4% { opacity: 1; transform: translate(22.5px, 116.2px) scale(1); }
+  6.0% { opacity: 1; transform: translate(22.5px, 116.2px) scale(1); }
+  12.1% { opacity: 1; transform: translate(88.4px, 25.1px) scale(1); }
+  34.0% { opacity: 1; transform: translate(477.5px, 131.8px) scale(1); }
+  40.1% { opacity: 1; transform: translate(411.6px, 222.9px) scale(1); }
+  62.0% { opacity: 1; transform: translate(22.5px, 116.2px) scale(1); }
+  66%, 100% { opacity: 0; transform: translate(22.5px, 116.2px) scale(.4); }
+}
+@keyframes ditch-trail { 0%, 6% { stroke-dashoffset: 100; } 62%, 100% { stroke-dashoffset: 0; } }
+@keyframes slice-1 { 0%, 50% { opacity: 0; } 53%, 100% { opacity: 1; } }
+@keyframes slice-2 { 0%, 54% { opacity: 0; } 57%, 100% { opacity: 1; } }
+@keyframes slice-3 { 0%, 58% { opacity: 0; } 61%, 100% { opacity: 1; } }
+@keyframes slice-4 { 0%, 62% { opacity: 0; } 65%, 100% { opacity: 1; } }
+@keyframes slice-5 { 0%, 66% { opacity: 0; } 69%, 100% { opacity: 1; } }
+
+/* 06: 4%, 3%, 2%: at the target the phone buzzes. */
+@keyframes level-rig { 0%, 14% { transform: rotate(10deg); } 26%, 36% { transform: rotate(7.5deg); } 48%, 100% { transform: rotate(5deg); } }
+@keyframes level-4 { 0%, 20% { opacity: 1; } 20.1%, 100% { opacity: 0; } }
+@keyframes level-3 { 0%, 20% { opacity: 0; } 20.1%, 42% { opacity: 1; } 42.1%, 100% { opacity: 0; } }
+@keyframes level-2 { 0%, 42% { opacity: 0; } 42.1%, 100% { opacity: 1; } }
+@keyframes level-screen { 0%, 46% { fill: color-mix(in srgb, var(--stroke) 78%, var(--card)); } 50%, 100% { fill: var(--green); } }
+@keyframes level-buzz { 0%, 48% { opacity: 0; transform: scale(.94); } 50%, 58% { opacity: 1; transform: scale(1); } 54% { opacity: .35; transform: scale(1.04); } 62%, 100% { opacity: 0; transform: scale(1.06); } }
+@keyframes level-tag { 0%, 58% { transform: scale(0); } 62% { transform: scale(1.15); } 64%, 100% { transform: scale(1); } }
+
+/* 07: the location appears, then the drawing turns into place over it. */
+@keyframes map-dot { 0%, 8% { transform: scale(0); } 12% { transform: scale(1.3); } 14%, 100% { transform: scale(1); } }
+@keyframes map-pulse { 0%, 12% { opacity: 0; transform: scale(1); } 13% { opacity: .9; } 26% { opacity: 0; transform: scale(3); } 62% { opacity: 0; transform: scale(1); } 63% { opacity: .9; } 76%, 100% { opacity: 0; transform: scale(3); } }
+@keyframes map-plot {
+  0%, 18% { opacity: 0; transform: translate(212px, 96px) rotate(-38deg) scale(.7); }
+  28%, 34% { opacity: 1; transform: translate(212px, 110px) rotate(-38deg) scale(1.08); }
+  60%, 100% { opacity: 1; transform: translate(212px, 176px) rotate(7deg) scale(1); }
+}
+
+/* 08: one lap from A, lighting each corner as the phone passes it; then the ring
    closes, A pulses and the result shows in the middle. */
 @keyframes loop-trail { 0%, 6% { stroke-dashoffset: 100; } 62%, 100% { stroke-dashoffset: 0; } }
 @keyframes loop-walker {
@@ -909,7 +1030,7 @@ section[id] { scroll-margin-top: calc(40px - var(--pad)); }
 @keyframes pass-4 { 0%, 50.8% { transform: scale(0); } 52.8% { transform: scale(1.3); } 54.6%, 100% { transform: scale(1); } }
 @keyframes loop-result { 0%, 67% { opacity: 0; transform: translateY(10px); } 75%, 100% { opacity: 1; transform: translateY(0); } }
 
-/* 05: three stakes; at each the phone goes down, the handle buzzes, then on to the next. */
+/* 09: three stakes; at each the phone goes down, the handle buzzes, then on to the next. */
 @keyframes stick-rig {
   0% { opacity: 0; transform: translate(110px, 183px) rotate(-6deg); }
   4%, 6% { opacity: 1; transform: translate(110px, 183px) rotate(-6deg); }
@@ -940,7 +1061,7 @@ section[id] { scroll-margin-top: calc(40px - var(--pad)); }
   90%, 100% { opacity: 0; transform: scale(1.3); }
 }
 
-/* 06: PDF, CSV, DXF slide out of the phone one after another; then one flies off. */
+/* 10: PDF, CSV, DXF slide out of the phone one after another; then one flies off. */
 @keyframes sheet-1 {
   0%, 8% { opacity: 0; transform: translate(76px, 128px) rotate(0deg) scale(.3); }
   11% { opacity: 1; }
@@ -1027,6 +1148,29 @@ section[id] { scroll-margin-top: calc(40px - var(--pad)); }
 .plan-best li { --mark: var(--yellow); }
 .plan-tag { position: absolute; top: -16px; right: 24px; }
 .pricing-note { margin: 32px 0 0; color: var(--muted); font-size: 15px; max-width: 50em; }
+
+/* ---------- Compare: a dedicated device or the iPhone ---------- */
+
+.versus { width: 100%; border-collapse: collapse; text-align: left; font-size: 17px; line-height: 1.45; }
+.versus th, .versus td { padding: 20px 24px; vertical-align: top; border-top: 1.5px solid var(--line); }
+.versus thead th { border-top: 0; font: 700 22px/1.15 var(--display); font-stretch: 85%; }
+.versus thead td { border-top: 0; }
+.versus tbody th { width: 22%; padding-left: 0; font-weight: 600; }
+.versus td:nth-child(2) { width: 36%; color: var(--muted); }
+/* The iPhone's column, lifted as one card. */
+.versus tr > :last-child { background: var(--card); font-weight: 500; }
+.versus thead th:last-child { color: var(--green); border-radius: var(--radius) var(--radius) 0 0; }
+.versus tbody tr:last-child > :last-child { border-radius: 0 0 var(--radius) var(--radius); }
+@media (max-width: 719.98px) {
+  .versus thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .versus, .versus tbody, .versus tr, .versus th, .versus td { display: block; }
+  .versus tbody tr { padding: 24px 0; border-top: 1.5px solid var(--line); }
+  .versus tbody th { width: auto; padding: 0 0 12px; border: 0; font: 700 22px/1.15 var(--display); font-stretch: 85%; }
+  .versus tbody td, .versus td:nth-child(2) { width: auto; padding: 12px 16px; border: 0; }
+  .versus tbody tr > :last-child { border-radius: 12px; }
+  .versus tbody td::before { content: attr(data-label); display: block; margin-bottom: 2px; font-size: 14px; font-weight: 600; color: var(--muted); }
+  .versus tbody td:last-child::before { color: var(--green); }
+}
 
 /* ---------- FAQ ---------- */
 
