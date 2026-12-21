@@ -118,10 +118,7 @@ Nothing is missing any more. `assets/img/anpc-sal.png` is ANPC's official SAL pi
 December 2026). Their file is 201 × 50 px and the order asks for 250 × 50, so the artwork sits
 unchanged on a transparent 250 × 50 canvas.
 
-**Published on 21 December 2026, while the App Store still had 1.1.** Everything that arrives with 1.2
-is marked "from 1.2" / "Coming in version 1.2" (home pages, terms, `llms.txt`), all in commit
-`acbde5b`. When 1.2 is on the App Store: `git revert acbde5b`, `python3 scripts/seo.py build`, commit,
-`scripts/publish-website.sh`.
+The site describes version 1.2, on the App Store since 21 December 2026.
 
 The App Store buttons are plain links. To see in App Analytics which pages bring downloads, put
 the `pt=` number from an App Store Connect campaign link in `appStoreProviderToken`
