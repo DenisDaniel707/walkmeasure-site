@@ -561,11 +561,14 @@
     drift();
   }
 
-  // Launch offer: one note about Pro Lifetime at its launch price, a moment after the page
-  // opens. Shown once per browser: closing it leaves a note in localStorage, on the device
-  // only (the privacy page says so). Never on the legal pages, never once the price has ended,
-  // never to someone who came straight to the prices. A centred dialog on wide screens; on
-  // phones a sheet at the bottom that leaves the page usable.
+  // Launch offer: one note about Pro Lifetime at its launch price, for someone who has read
+  // half the page and paused there. It used to open 2.5 s after the page did, and on phones
+  // it covered the App Store button before a new visitor (every ad lands here) had seen what
+  // the app does. Shown once per browser: closing it leaves a note in localStorage, on the
+  // device only (the privacy page says so). Never on the legal pages, never once the price has
+  // ended, never to someone who has reached the prices, never over an App Store button or
+  // while a field is being filled in. A centred dialog on wide screens; on phones a sheet at
+  // the bottom that leaves the page usable.
   (function launchOffer() {
     var ENDS = Date.UTC(2027, 5, 30, 21); // end of 30 June 2027, Romanian time (UTC+3)
     var KEY = "wm-offer-lifetime-2027";
@@ -663,8 +666,34 @@
       document.body.appendChild(dialog);
       if (wide.matches) dialog.showModal(); else dialog.show();
     };
-    var later = function () { setTimeout(open, 2500); };
-    if (document.readyState === "complete") later(); else window.addEventListener("load", later, { once: true });
+
+    var pricing = document.getElementById("pricing");
+    var onScreen = function (el) {
+      var box = el.getBoundingClientRect();
+      return box.height > 0 && box.bottom > 0 && box.top < window.innerHeight;
+    };
+    var pause = 0;
+    var stop = function () {
+      clearTimeout(pause);
+      window.removeEventListener("scroll", onRead);
+    };
+    var consider = function () {
+      // At or past the prices: they have seen what the note says.
+      if (pricing && pricing.getBoundingClientRect().top < window.innerHeight) { stop(); return; }
+      var read = (window.scrollY + window.innerHeight) / document.documentElement.scrollHeight;
+      if (window.scrollY < window.innerHeight || read < 0.5) return;
+      if (Array.prototype.some.call(document.querySelectorAll("a[data-appstore]"), onScreen)) return;
+      if (document.activeElement && /^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName)) return;
+      open();
+      if (dialog.open) stop();
+    };
+    // Judged when the scrolling pauses, so it never opens under a moving finger, nor on the
+    // way to a section picked in the menu.
+    function onRead() {
+      clearTimeout(pause);
+      pause = setTimeout(consider, 700);
+    }
+    window.addEventListener("scroll", onRead, { passive: true });
   })();
 
   var year = document.querySelector("[data-year]");

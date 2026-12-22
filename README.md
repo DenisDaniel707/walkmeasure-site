@@ -37,7 +37,7 @@ website/
 
 ## Cache busting
 
-The pages load `assets/styles.css?v=35` and `assets/site.js?v=28`. When you change either
+The pages load `assets/styles.css?v=35` and `assets/site.js?v=29`. When you change either
 file, raise the number in every page (both home pages, both privacy pages, both terms pages, 404)
 and in the two generators (`STYLES_V` / `SITE_JS_V` in `marketing/tools-src/gen/build.js`, the
 `<link>` lines in `marketing/guides-src/build.py`), so browsers and GitHub Pages' cache fetch
