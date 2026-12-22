@@ -23,6 +23,7 @@ website/
 ├── ro/termeni.html          Romanian terms and refunds page
 ├── guides/, ro/ghiduri/     measuring guides (built by marketing/guides-src)
 ├── tools/, ro/instrumente/  free calculators (built by marketing/tools-src)
+├── get/                     where Meta ads lead: one App Store button (see "The ad page")
 ├── sitemap.xml, llms.txt    written by scripts/seo.py build (see "SEO")
 ├── <32 hex>.txt             the IndexNow key (see "SEO"); keep it
 ├── en/, confidentialitate.html  old addresses, forwarding to the pages above (keep them)
@@ -42,6 +43,19 @@ file, raise the number in every page (both home pages, both privacy pages, both 
 and in the two generators (`STYLES_V` / `SITE_JS_V` in `marketing/tools-src/gen/build.js`, the
 `<link>` lines in `marketing/guides-src/build.py`), so browsers and GitHub Pages' cache fetch
 the new version.
+
+## The ad page (`get/`)
+
+Meta doesn't allow App Store links in Traffic ads, so ads lead to
+`https://walkmeasure.com/get/?a=<token>`. `assets/get.js` puts the token in the App Store
+links as `ct=ma_<token>` (small letters and digits, up to 24); nothing is stored or sent
+anywhere else. Styles: `assets/get.css`. The page is `noindex`, isn't in the sitemap and has
+no Romanian version. It also loads `styles.css?v=…`: raise that number here too.
+
+The links also carry `pt=…`, the provider token App Store Connect needs to credit downloads to
+a campaign (Analytics → Campaigns → + shows it). Apple lists a campaign only after 5 different
+Apple Accounts installed from it, so give a small campaign one token, not one per ad. The page
+has no Smart App Banner on purpose: its downloads wouldn't be counted.
 
 ## Content-Security-Policy
 

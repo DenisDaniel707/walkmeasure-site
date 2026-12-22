@@ -1,0 +1,63 @@
+/* /get/: the page ads open. The ad's own look (night green, yellow), one thing to do. */
+
+html:has(.get) { background: #070e08; }
+.get { background: #070e08; color: #fbf8f2; }
+.get :focus-visible { outline-color: var(--yellow); }
+.get-wrap { width: 100%; max-width: 620px; margin: 0 auto; padding: 0 22px; }
+
+.get-hero {
+  position: relative; overflow: hidden; padding: calc(18px + env(safe-area-inset-top)) 0 0;
+  background: radial-gradient(420px 460px at 50% 640px, rgba(46, 125, 50, .55), rgba(46, 125, 50, 0)), linear-gradient(180deg, #0f2212 0%, #0b160c 60%, #070e08 100%);
+}
+.get-brand { display: flex; align-items: center; gap: 9px; margin: 0 0 20px; font: 700 19px/1 var(--display); letter-spacing: -.01em; }
+.get-brand img { border-radius: 7px; }
+.get h1 { font-size: clamp(42px, 12.2vw, 72px); text-wrap: balance; }
+.get h1 span { display: block; color: var(--yellow); }
+.get-lead { margin: 16px 0 20px; font-size: 19px; line-height: 1.35; font-weight: 600; text-wrap: balance; }
+
+.get-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.get-cta .store-badge img { height: 56px; }
+.get-free { background: var(--yellow); color: var(--on-yellow); font-weight: 700; font-size: 16.5px; line-height: 1; padding: 13px 12px; border-radius: 9px; white-space: nowrap; }
+.get-small { margin: 12px 0 0; font-size: 14px; color: rgba(251, 248, 242, .72); }
+
+.get-stage { position: relative; width: min(74vw, 330px); height: min(116vw, 520px); margin: 30px auto 0; }
+.get-phone { margin: 0; border: 7px solid #17140f; border-bottom: 0; border-radius: 42px 42px 0 0; overflow: hidden; height: 100%; background: #f2f1f7; box-shadow: 0 0 0 1px #3b382f, 0 24px 60px rgba(0, 0, 0, .5); }
+.get-phone img { width: 100%; }
+.get-area {
+  position: absolute; left: -26px; top: 34%; margin: 0; padding: 9px 14px 10px; rotate: -4deg;
+  background: var(--yellow); color: var(--on-yellow); border: 2px solid #181611; border-radius: 12px;
+  font: 800 27px/1 var(--display); letter-spacing: -.02em; box-shadow: 0 10px 24px rgba(0, 0, 0, .35);
+}
+.get-area span { display: block; font: 600 13px/1.3 var(--text); letter-spacing: 0; }
+
+.get-block { background: var(--paper); color: var(--ink); padding: 44px 0; }
+.get-block-card { background: var(--card); }
+.get-block h2 { font-size: clamp(34px, 9vw, 52px); margin-bottom: 22px; text-wrap: balance; }
+.get-steps, .get-list { list-style: none; display: grid; gap: 16px; font-size: 18px; line-height: 1.4; }
+.get-steps { counter-reset: s; }
+.get-steps li { counter-increment: s; position: relative; padding-left: 50px; }
+.get-steps b { display: block; }
+.get-steps li::before {
+  content: counter(s); position: absolute; left: 0; top: 2px; width: 34px; height: 34px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--yellow); color: var(--on-yellow); font: 800 18px/1 var(--display);
+}
+.get-list { gap: 12px; }
+.get-list li { position: relative; padding-left: 32px; }
+.get-list li::before { content: ""; position: absolute; left: 4px; top: 5px; width: 9px; height: 15px; border: solid var(--green); border-width: 0 3px 3px 0; rotate: 42deg; }
+.get-note { margin: 22px 0 24px; font-size: 15px; color: var(--muted); }
+
+.get-foot { padding: 30px 0 calc(116px + env(safe-area-inset-bottom)); font-size: 13px; line-height: 1.5; color: rgba(251, 248, 242, .74); }
+.get-foot a:hover { color: var(--yellow); }
+.get-links { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 15px; }
+.get-links a { padding: 8px 0; }
+.get-sal { display: inline-block; margin: 4px 0 16px; }
+
+.get-bar {
+  position: fixed; inset: auto 0 0; z-index: 20; display: flex; align-items: center; justify-content: center; gap: 16px;
+  padding: 10px 18px calc(10px + env(safe-area-inset-bottom)); background: #0b160c; border-top: 1px solid rgba(251, 248, 242, .18);
+}
+.get-bar[hidden] { display: none; }
+.get-bar p { margin: 0; font-weight: 700; font-size: 17px; color: var(--yellow); }
+.get-bar .store-badge img { height: 48px; }
+
+@media (max-width: 359.98px) { .get-area { left: -14px; } .get-bar p { font-size: 15px; } }
