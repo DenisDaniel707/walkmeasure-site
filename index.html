@@ -62,7 +62,7 @@
       type="font/woff2"
       crossorigin
     />
-    <link rel="stylesheet" href="assets/styles.css?v=35" />
+    <link rel="stylesheet" href="assets/styles.css?v=36" />
     <script defer src="assets/site.js?v=29"></script>
     <script type="application/ld+json">
 {
@@ -131,22 +131,27 @@
    "alternateName": "Walk Measure",
    "operatingSystem": "iOS 17 or later",
    "applicationCategory": "UtilitiesApplication",
-   "inLanguage": "en",
-   "description": "A measuring toolbox for the iPhone: area and sides, heights and slopes, floor plans, a tape measure, a level for falls, and the volume of piles and holes. It measures with the phone's own motion sensors, with no dedicated device to buy: set it down at each corner and carry it to the next. Every result comes with its margin of error.",
+   "inLanguage": [
+    "en",
+    "ro"
+   ],
+   "description": "A measuring toolbox for the iPhone: area and sides, heights and slopes with cut and fill, floor plans, a tape measure, a level for falls, materials to order, and the volume of piles and holes. It measures with the phone's own motion sensors, with no dedicated device to buy: set it down at each corner and carry it to the next. Every result comes with its margin of error.",
    "url": "https://walkmeasure.com/",
    "image": "https://walkmeasure.com/assets/img/icon-512.png",
    "screenshot": [
     "https://walkmeasure.com/assets/img/app/plan-slope.webp",
     "https://walkmeasure.com/assets/img/app/measure.webp",
     "https://walkmeasure.com/assets/img/app/project-results.webp",
-    "https://walkmeasure.com/assets/img/app/surface-3d.webp"
+    "https://walkmeasure.com/assets/img/app/cut-fill.webp"
    ],
    "featureList": [
     "Area, perimeter and side lengths",
     "Tape measure, free with no limit",
     "Level for falls in percent, degrees and millimeters per meter, free with no limit",
     "Start/finish check and a margin of error on every result",
-    "Heights, slope map, contour lines and 3D",
+    "Heights, slope map, contour lines, cross sections and 3D",
+    "Cut and fill to a finished level or slope",
+    "Materials to order from a measured area or typed sizes, free with no limit",
     "PDF, CSV and DXF export (Pro)",
     "Floor plans with doors and windows (one free, unlimited in Pro)",
     "Measures offline, without GPS or the camera",
@@ -230,7 +235,7 @@
      "name": "What tools are in the app?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Seven: Outline for area and sides, Heights & slopes, Floor plan, Tape measure, Level, Pile volume and Hole volume. The tape measure and the level are free with no limit, and you can try each of the others once for free. The two volume tools need an iPhone with a LiDAR scanner."
+      "text": "Eight: Outline for area and sides, Heights & slopes, Floor plan, Tape measure, Level, Materials, Pile volume and Hole volume. The tape measure, the level and materials are free with no limit, and you can try each of the others once for free. The two volume tools need an iPhone with a LiDAR scanner."
      }
     },
     {
@@ -238,7 +243,7 @@
      "name": "Does it use the camera, GPS or internet?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Measuring uses only the iPhone's accelerometer and gyroscope, never the camera or GPS, so it works offline, indoors, under trees and anywhere GPS is weak. If you allow location, the app also notes where you measured, only to show the finished plot on a map; that stays on your iPhone. You need the internet only to buy Pro and to load the map. The only tools that use the camera are Pile volume and Hole volume: on iPhones with a LiDAR scanner, it scans a heap or a pit to work out its volume. Nothing is recorded, and nothing leaves the phone."
+      "text": "Measuring uses only the iPhone's accelerometer and gyroscope, never the camera or GPS, so it works offline, indoors, under trees and anywhere GPS is weak. If you allow location, the app also notes where you measured, only to show the finished plot on a map; that stays on your iPhone. You need the internet only to buy Pro and to load the map. The only tools that use the camera are Pile volume and Hole volume: on iPhones with a LiDAR scanner, it scans a heap or a pit to work out its volume. A picture of what you scanned is kept with the scan on your iPhone, and nothing leaves the phone unless you share it."
      }
     },
     {
@@ -270,7 +275,7 @@
      "name": "Where does my data go?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "It stays on your phone, and so does where you measured, if you allow location. No account, no ads, no analytics. You share projects yourself, as PDF, CSV, DXF or KML, only when you want to."
+      "text": "It stays on your phone, and so does where you measured, if you allow location. No account, no ads, no analytics. You share projects yourself, as PDF, CSV, DXF or KML, only when you want to. Settings can also save everything to one backup file, which goes only where you put it."
      }
     },
     {
@@ -278,7 +283,15 @@
      "name": "Which phone do I need?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "An iPhone running iOS 17 or later. Pile volume and Hole volume also need a LiDAR scanner: the Pro iPhones from the iPhone 12 Pro on."
+      "text": "An iPhone running iOS 17 or later. Pile volume and Hole volume also need a LiDAR scanner: the Pro iPhones from the iPhone 12 Pro on. The app is in English and Romanian."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can it work out cut and fill, or how much material to order?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. In a heights-and-slopes project, Cut & Fill compares the ground you measured with the finished level or slope you choose, and shows how many cubic meters to dig out, how many to bring in, and where. Materials works out the concrete, gravel, topsoil, paving, turf or fencing to order, from a measured project or from sizes you type in, with waste added, and it's free with no limit. Both are estimates: check them before you order."
      }
     },
     {
@@ -302,7 +315,7 @@
      "name": "How much does it cost?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "The app is free for one project of each kind, and the tape measure and the level are always free. WalkMeasure Pro is $3.99 a month, cancelled any time, or $49.99 once for good. Both through the App Store. See pricing."
+      "text": "The app is free for one project of each kind, and the tape measure, the level and materials are always free. WalkMeasure Pro is $3.99 a month, cancelled any time, or $49.99 once for good. Both through the App Store. See pricing."
      }
     },
     {
@@ -423,7 +436,7 @@
                 </p>
                 <p class="hero-badge">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
-                  Just your iPhone. Seven tools in one app.
+                  Just your iPhone. Eight tools in one app.
                 </p>
               </div>
               <div class="actions">
@@ -484,7 +497,7 @@
                   src="assets/img/app/plan-slope-330.webp"
                   srcset="assets/img/app/plan-slope-330.webp 330w, assets/img/app/plan-slope.webp 660w"
                   sizes="165px"
-                  alt="WalkMeasure's plan of a hillside garden: twelve corners and six spot heights, with side lengths, heights and a slope map from the flat lawn to the steep bank"
+                  alt="WalkMeasure's plan of a hillside garden: ten corners and six spot heights, with side lengths, heights and a slope map from green, gentle ground to red, steep ground"
                   width="660"
                   height="1434"
                   fetchpriority="high"
@@ -928,8 +941,8 @@
             </h2>
             <p class="lead">
               Area and sides for the quote, slopes for the drainage, a floor
-              plan for the drawing, the volume of a gravel pile. Seven measuring
-              tools, on the phone you already carry.
+              plan for the drawing, the volume of a gravel pile. Eight tools,
+              on the phone you already carry.
             </p>
             <div class="floaters" aria-hidden="true">
               <span class="floater f-tape" data-drift="-.08">
@@ -952,7 +965,7 @@
               <span class="floater f-corner" data-drift=".05"><span class="corner-dot">A</span></span>
             </div>
           </div>
-          <ul class="toolbox reveal" aria-label="The seven tools">
+          <ul class="toolbox reveal" aria-label="The eight tools">
             <li class="sticker">Outline: area and sides</li>
             <li class="sticker">Heights &amp; slopes</li>
             <li class="sticker">Floor plan</li>
@@ -960,6 +973,7 @@
             <li class="sticker">Hole volume</li>
             <li class="sticker yellow">Tape measure, free forever</li>
             <li class="sticker yellow">Level, free forever</li>
+            <li class="sticker yellow">Materials, free forever</li>
           </ul>
           <ol class="feats">
             <li class="feat feat-area reveal">
@@ -1037,7 +1051,7 @@
               </div>
               <div class="feat-text">
                 <h3>Heights and slopes</h3>
-                <p>A slope map, contour lines and a 3D model. Free in your first project.</p>
+                <p>A slope map, contour lines, cross sections and a 3D model. Free in your first project.</p>
               </div>
             </li>
             <li class="feat feat-plan soft reveal">
@@ -1165,6 +1179,56 @@
               <div class="feat-text">
                 <h3>Level, for falls</h3>
                 <p>Lay the phone on a slab, or on its edge along a pipe: the fall in %, degrees and mm per meter, with a buzz at your target. Laid on its screen, it saves the level by itself. Always free.</p>
+              </div>
+            </li>
+            <li class="feat feat-cut reveal">
+              <div class="feat-art" aria-hidden="true">
+                <svg class="scene" viewBox="0 0 400 250">
+                  <defs>
+                    <clipPath id="cut-above"><rect x="0" y="0" width="400" height="132" /></clipPath>
+                    <clipPath id="cut-below"><rect x="0" y="132" width="400" height="118" /></clipPath>
+                  </defs>
+                  <path class="cut-soil" d="M20 96 C60 66 104 62 144 86 S214 134 254 158 S336 188 380 168 V234 H20 Z" />
+                  <g class="sc mv">
+                    <g clip-path="url(#cut-above)"><path class="cut-dig mv" d="M20 96 C60 66 104 62 144 86 S214 134 254 158 S336 188 380 168 V132 H20 Z" /></g>
+                    <g clip-path="url(#cut-below)"><path class="cut-fill mv" d="M20 96 C60 66 104 62 144 86 S214 134 254 158 S336 188 380 168 V132 H20 Z" /></g>
+                    <path class="cut-level mv" d="M20 132 H380" />
+                    <g transform="translate(104 40)"><g class="tag mv cut-tag"><rect x="-58" y="-13" width="116" height="26" rx="7" /><text y="4.5">Dig 37.5 m³</text></g></g>
+                    <g transform="translate(300 106)"><g class="tag mv cut-tag late"><rect x="-58" y="-13" width="116" height="26" rx="7" /><text y="4.5">Fill 30.6 m³</text></g></g>
+                  </g>
+                  <path class="cut-ground" d="M20 96 C60 66 104 62 144 86 S214 134 254 158 S336 188 380 168" />
+                </svg>
+              </div>
+              <div class="feat-text">
+                <h3>Cut and fill</h3>
+                <p>Pick the finished level or slope: how much soil to dig out, how much to bring in, and where. Free in your first project.</p>
+              </div>
+            </li>
+            <li class="feat feat-mat soft reveal">
+              <div class="feat-art" aria-hidden="true">
+                <svg class="scene" viewBox="0 10 500 230">
+                  <path class="mat-side" d="M20 108 L170 178 V196 L20 126 Z M290 122 L170 178 V196 L290 140 Z" />
+                  <path class="mat-bed" d="M140 52 L290 122 L170 178 L20 108 Z" />
+                  <g class="sc mv">
+                    <path class="mat-row mat-1 mv" d="M140 52 L170 66 L140 80 L110 66 Z M110 66 L140 80 L110 94 L80 80 Z M80 80 L110 94 L80 108 L50 94 Z M50 94 L80 108 L50 122 L20 108 Z" />
+                    <path class="mat-row mat-2 mv" d="M170 66 L200 80 L170 94 L140 80 Z M140 80 L170 94 L140 108 L110 94 Z M110 94 L140 108 L110 122 L80 108 Z M80 108 L110 122 L80 136 L50 122 Z" />
+                    <path class="mat-row mat-3 mv" d="M200 80 L230 94 L200 108 L170 94 Z M170 94 L200 108 L170 122 L140 108 Z M140 108 L170 122 L140 136 L110 122 Z M110 122 L140 136 L110 150 L80 136 Z" />
+                    <path class="mat-row mat-4 mv" d="M230 94 L260 108 L230 122 L200 108 Z M200 108 L230 122 L200 136 L170 122 Z M170 122 L200 136 L170 150 L140 136 Z M140 136 L170 150 L140 164 L110 150 Z" />
+                    <path class="mat-row mat-5 mv" d="M260 108 L290 122 L260 136 L230 122 Z M230 122 L260 136 L230 150 L200 136 Z M200 136 L230 150 L200 164 L170 150 Z M170 150 L200 164 L170 178 L140 164 Z" />
+                    <g transform="translate(236 72)"><g class="tag"><rect x="-24" y="-13" width="48" height="26" rx="7" /><text y="4.5">5 m</text></g></g>
+                    <g transform="translate(256 176)"><g class="tag"><rect x="-24" y="-13" width="48" height="26" rx="7" /><text y="4.5">4 m</text></g></g>
+                    <g class="mat-order mv">
+                      <text class="mat-kicker" x="402" y="82">TO ORDER</text>
+                      <text class="mat-big" x="402" y="130">2.1 m³</text>
+                      <text class="mat-small" x="402" y="156">concrete, 10 cm thick</text>
+                      <text class="mat-small" x="402" y="176">with 5% waste</text>
+                    </g>
+                  </g>
+                </svg>
+              </div>
+              <div class="feat-text">
+                <h3>Materials</h3>
+                <p>Concrete, gravel, topsoil, paving, turf, fencing and more: what to order for the area you measured, or for sizes you type in, with waste added. Always free.</p>
               </div>
             </li>
             <li class="feat feat-map soft reveal">
@@ -1502,7 +1566,7 @@
                 <div class="shot">
                   <img
                     src="assets/img/app/project-results.webp"
-                    alt="A project's results: the ground surface with its slope colors, area, perimeter, height difference and the start/finish check"
+                    alt="A project's results: the ground surface colored by height, with the area, perimeter, height difference and steepest slope"
                     width="660"
                     height="1434"
                     loading="lazy"
@@ -1533,15 +1597,15 @@
               <figure>
                 <div class="shot">
                   <img
-                    src="assets/img/app/surface-3d.webp"
-                    alt="The ground surface in 3D, colored by height"
+                    src="assets/img/app/cut-fill.webp"
+                    alt="Cut and fill: the plan colored by where to dig and where to fill, with the cubic meters of each and the finished level"
                     width="660"
                     height="1434"
                     loading="lazy"
                   />
                 </div>
                 <figcaption>
-                  <strong>3D terrain</strong><span>true heights</span>
+                  <strong>Cut and fill</strong><span>what to dig, what to bring in</span>
                 </figcaption>
               </figure>
             </li>
@@ -1549,15 +1613,15 @@
               <figure>
                 <div class="shot">
                   <img
-                    src="assets/img/app/projects.webp"
-                    alt="The project list"
+                    src="assets/img/app/pile-volume.webp"
+                    alt="A gravel pile in 3D, scanned with LiDAR, with its volume, height, length and width"
                     width="660"
                     height="1434"
                     loading="lazy"
                   />
                 </div>
                 <figcaption>
-                  <strong>Projects</strong><span>saved on your phone</span>
+                  <strong>Pile volume</strong><span>on iPhones with LiDAR</span>
                 </figcaption>
               </figure>
             </li>
@@ -1636,9 +1700,9 @@
               <p class="plan-note">One project of each kind, to test it on your own job.</p>
               <ul>
                 <li>One outline, one heights-and-slopes and one floor plan project</li>
-                <li>The tape measure and the level, as often as you like</li>
+                <li>The tape measure, the level and materials, as often as you like</li>
                 <li>Area, perimeter and side lengths</li>
-                <li>Heights and slopes: slope map, contours, 3D</li>
+                <li>Heights and slopes: slope map, contours, cut and fill, 3D</li>
                 <li>Calibration and the start–finish check</li>
                 <li>The project on a satellite map</li>
                 <li>Selfie stick, buzz and sound cues</li>
@@ -1738,10 +1802,10 @@
             <details>
               <summary>What tools are in the app?</summary>
               <p>
-                Seven: Outline for area and sides, Heights &amp; slopes, Floor plan,
-                Tape measure, Level, Pile volume and Hole volume. The tape measure
-                and the level are free with no limit, and you can try each of the
-                others once for free. The two volume tools need an iPhone with a LiDAR scanner.
+                Eight: Outline for area and sides, Heights &amp; slopes, Floor plan,
+                Tape measure, Level, Materials, Pile volume and Hole volume. The
+                tape measure, the level and materials are free with no limit, and
+                you can try each of the others once for free. The two volume tools need an iPhone with a LiDAR scanner.
               </p>
             </details>
             <details>
@@ -1755,7 +1819,8 @@
                 to buy Pro and to load the map. The only tools that use the
                 camera are Pile volume and Hole volume: on iPhones with a LiDAR
                 scanner, it scans a heap or a pit to work out its volume.
-                Nothing is recorded, and nothing leaves the phone.
+                A picture of what you scanned is kept with the scan on your
+                iPhone, and nothing leaves the phone unless you share it.
               </p>
             </details>
             <details>
@@ -1791,7 +1856,8 @@
                 It stays on your phone, and so does where you measured, if you
                 allow location. No account, no ads, no analytics. You share
                 projects yourself, as PDF, CSV, DXF or KML, only when you want
-                to.
+                to. Settings can also save everything to one backup file, which
+                goes only where you put it.
               </p>
             </details>
             <details>
@@ -1799,7 +1865,19 @@
               <p>
                 An iPhone running iOS 17 or later. Pile volume and Hole volume
                 also need a LiDAR scanner: the Pro iPhones from the iPhone 12 Pro
-                on.
+                on. The app is in English and Romanian.
+              </p>
+            </details>
+            <details>
+              <summary>Can it work out cut and fill, or how much material to order?</summary>
+              <p>
+                Yes. In a heights-and-slopes project, Cut &amp; Fill compares the
+                ground you measured with the finished level or slope you choose,
+                and shows how many cubic meters to dig out, how many to bring in,
+                and where. Materials works out the concrete, gravel, topsoil,
+                paving, turf or fencing to order, from a measured project or from
+                sizes you type in, with waste added, and it's free with no limit.
+                Both are estimates: check them before you order.
               </p>
             </details>
             <details>
@@ -1829,9 +1907,9 @@
               <summary>How much does it cost?</summary>
               <p>
                 The app is free for one project of each kind, and the tape
-                measure and the level are always free. WalkMeasure Pro is $3.99 a
-                month, cancelled any time, or $49.99 once for good. Both through
-                the App Store. See <a href="#pricing">pricing</a>.
+                measure, the level and materials are always free. WalkMeasure Pro is
+                $3.99 a month, cancelled any time, or $49.99 once for good. Both
+                through the App Store. See <a href="#pricing">pricing</a>.
               </p>
             </details>
             <details>

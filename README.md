@@ -118,7 +118,8 @@ Nothing is missing any more. `assets/img/anpc-sal.png` is ANPC's official SAL pi
 December 2026). Their file is 201 × 50 px and the order asks for 250 × 50, so the artwork sits
 unchanged on a transparent 250 × 50 canvas.
 
-The site describes version 1.2, on the App Store since 21 December 2026.
+The site describes version 1.3, on the App Store since 22 December 2026. The app pictures in
+`assets/img/app/` (English) and `assets/img/app/ro/` (Romanian) were taken from it.
 
 The App Store buttons are plain links. To see in App Analytics which pages bring downloads, put
 the `pt=` number from an App Store Connect campaign link in `appStoreProviderToken`
